@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extraterrestrial Messages</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .space-object {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2rem;
+            opacity: 0.6;
+        }
+
+        @keyframes float-up {
+            from {
+                transform: translateY(100vh) rotateZ(0deg);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(-100vh) rotateZ(360deg);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes float-down {
+            from {
+                transform: translateY(-100vh) rotateZ(0deg);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(100vh) rotateZ(360deg);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes float-left {
+            from {
+                transform: translateX(100vw) rotateZ(0deg);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-100vw) rotateZ(360deg);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes float-right {
+            from {
+                transform: translateX(-100vw) rotateZ(0deg);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(100vw) rotateZ(360deg);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes float-diagonal-1 {
+            from {
+                transform: translate(100vw, 100vh) rotateZ(0deg);
+                opacity: 0;
+            }
+            to {
+                transform: translate(-100vw, -100vh) rotateZ(360deg);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes float-diagonal-2 {
+            from {
+                transform: translate(-100vw, 100vh) rotateZ(0deg);
+                opacity: 0;
+            }
+            to {
+                transform: translate(100vw, -100vh) rotateZ(360deg);
+                opacity: 0.6;
+            }
+        }
+
+        .orbit-1 {
+            animation: float-up 25s linear infinite;
+        }
+
+        .orbit-2 {
+            animation: float-down 30s linear infinite;
+        }
+
+        .orbit-3 {
+            animation: float-left 28s linear infinite;
+        }
+
+        .orbit-4 {
+            animation: float-right 32s linear infinite;
+        }
+
+        .orbit-5 {
+            animation: float-diagonal-1 35s linear infinite;
+        }
+
+        .orbit-6 {
+            animation: float-diagonal-2 38s linear infinite;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .header h1 {
+            color: #4ecca3;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(78, 204, 163, 0.5);
+        }
+
+        .header p {
+            color: #93b5b3;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+
+        .alien-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .messages-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            min-height: 400px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .message {
+            background: linear-gradient(135deg, rgba(78, 204, 163, 0.1) 0%, rgba(52, 152, 219, 0.1) 100%);
+            border-left: 4px solid #4ecca3;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.5s ease-out;
+            transform-origin: left center;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .message-icon {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+
+        .message-label {
+            color: #4ecca3;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .message-text {
+            color: #e8f5f3;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-left: 35px;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #93b5b3;
+            font-size: 1.2rem;
+            padding: 60px 20px;
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .button-container {
+            text-align: center;
+        }
+
+        .receive-btn {
+            background: linear-gradient(135deg, #4ecca3 0%, #3498db 100%);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(78, 204, 163, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .receive-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(78, 204, 163, 0.6);
+        }
+
+        .receive-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .receive-btn:disabled {
+            background: linear-gradient(135deg, #555 0%, #777 100%);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .button-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .reply-main-btn {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            padding: 15px 40px;
+        }
+
+        .reply-main-btn:hover {
+            box-shadow: 0 12px 35px rgba(155, 89, 182, 0.5);
+        }
+
+        .reply-main-btn:disabled {
+            background: linear-gradient(135deg, #555 0%, #777 100%);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .status-text {
+            color: #93b5b3;
+            margin-top: 20px;
+            font-size: 0.95rem;
+        }
+
+        .reply-container {
+            display: none;
+            gap: 10px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .reply-container.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .reply-bubble {
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.2) 0%, rgba(155, 89, 182, 0.1) 100%);
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            border-radius: 10px;
+            color: #e8f5f3;
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 10px;
+            animation: bubbleAppear 0.4s ease-out;
+        }
+
+        @keyframes bubbleAppear {
+            from {
+                opacity: 0;
+                transform: translateX(30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .reply-label {
+            color: #3498db;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .reply-button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .reply-btn {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .reply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.5);
+        }
+
+        .reply-btn:active {
+            transform: translateY(0);
+        }
+
+        .clear-btn {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+
+        .clear-btn:hover {
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .messages-container {
+                padding: 20px;
+                min-height: 300px;
+            }
+
+            .message-text {
+                font-size: 1rem;
+            }
+
+            .receive-btn {
+                padding: 15px 40px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <div class="header">
+            <div class="alien-icon">👽</div>
+            <h1>Extraterrestrial Transmissions</h1>
+            <p>Intercepted messages from aliens trying to understand Earth culture</p>
+        </div>
+
+        <div class="messages-container" id="messagesContainer">
+            <div class="empty-state" id="emptyState">
+                <div class="empty-state-icon">📡</div>
+                <p>No messages received yet...<br>Click below to intercept alien transmissions</p>
+            </div>
+        </div>
+
+        <div class="button-container">
+            <div class="button-actions">
+                <button class="receive-btn" id="receiveBtn">Receive Message</button>
+                <button class="receive-btn reply-main-btn" id="replyBtn" disabled>Reply to Alien</button>
+            </div>
+            <p class="status-text" id="statusText">Ready to receive</p>
+        </div>
+    </div>
+
+    <script>
+        const alienMessages = [
+            "Humans stare at rectangles for 8 hours daily. Is this a ritual to appease the glowing gods?",
+            "Why do humans photograph food before consuming it? Does the image transfer nutrients?",
+            "Observed humans putting dead plants inside their dwellings. Are they building shrines?",
+            "Humans walk in circles on moving floors. Is this how they train for planetary migration?",
+            "Why do humans repeatedly press buttons to summon metal boxes that transport them? Can they not teleport?",
+            "Humans drink bitter hot liquid every morning. Is this a daily antidote to their atmosphere?",
+            "Observed humans talking to small devices. Are these communication crystals to other dimensions?",
+            "Why do humans attach fabric to their bodies each day? Is their outer layer not permanent?",
+            "Humans gather in dark rooms to watch giant rectangles. Mass hypnosis or religious ceremony?",
+            "They spend paper rectangles to acquire objects. Why not use the matter replicator?",
+            "Humans send symbolic images to express emotions. Have they lost verbal communication abilities?",
+            "Why do they stand in lines for liquid sustenance? Is rationing in effect on Earth?",
+            "Observed humans pressing buttons to make noise come from their ears. Auditory enhancement or mind control?",
+            "Humans create small squares of their faces and distribute them. Identity documentation or clone templates?",
+            "They sit in heated rooms and pour water on hot rocks. Is this a purification ritual?"
+        ];
+
+        const humanReplies = [
+            "We photograph food because likes are essential for survival.",
+            "Memes are our primary communication method.",
+            "The rectangles glow because our civilization ran out of sun.",
+            "Metal boxes are our portable shelter. We move them to avoid predators.",
+            "We attach fabric because we're still evolving our outer layer.",
+            "The bitter hot liquid gives us permission to interact with others.",
+            "Dead plants are proof that we tried. Failure is decoration.",
+            "We talk to small devices because real conversation is too risky.",
+            "Moving in circles trains our legs for the day Earth stops spinning.",
+            "Paper rectangles are how we measure the love of our leaders.",
+            "Symbolic images prevent brain overheating from complex thoughts.",
+            "Liquid sustenance requires lines because everything good has a queue.",
+            "The noise in our ears is the voice of our collective consciousness.",
+            "Face squares are our backup in case our original breaks.",
+            "Water and hot rocks are how we communicate with Earth's core.",
+            "We stare at rectangles to forget we're running out of water.",
+            "Food photography is how we preserve moments of happiness.",
+            "The small devices are our electronic overlords we worship daily.",
+            "We stand in lines because chaos frightens us more than time loss.",
+            "Fabric covering reminds us we're civilized and not just animals."
+        ];
+
+        let currentMessageIndex = 0;
+        let currentReplyShowing = false;
+        const messagesContainer = document.getElementById('messagesContainer');
+        const emptyState = document.getElementById('emptyState');
+        const receiveBtn = document.getElementById('receiveBtn');
+        const replyBtn = document.getElementById('replyBtn');
+        const statusText = document.getElementById('statusText');
+
+        // Create stars and floating objects
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.width = Math.random() * 3 + 1 + 'px';
+                star.style.height = star.style.width;
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+
+            createFloatingObjects();
+        }
+
+        function createFloatingObjects() {
+            const starsContainer = document.getElementById('stars');
+            const spaceEmojis = ['👽', '🛸', '🪐', '⭐', '🌌', '☄️', '🔭', '🚀'];
+            const orbitClasses = ['orbit-1', 'orbit-2', 'orbit-3', 'orbit-4', 'orbit-5', 'orbit-6'];
+
+            for (let i = 0; i < 25; i++) {
+                const spaceObject = document.createElement('div');
+                spaceObject.className = 'space-object ' + orbitClasses[i % orbitClasses.length];
+                spaceObject.textContent = spaceEmojis[Math.floor(Math.random() * spaceEmojis.length)];
+                spaceObject.style.left = Math.random() * 100 + 'vw';
+                spaceObject.style.top = Math.random() * 100 + 'vh';
+                spaceObject.style.animationDuration = (20 + Math.random() * 30) + 's';
+                spaceObject.style.animationDelay = Math.random() * 5 + 's';
+                spaceObject.style.fontSize = (1.5 + Math.random() * 2.5) + 'rem';
+                spaceObject.style.opacity = 0.3 + Math.random() * 0.4;
+                starsContainer.appendChild(spaceObject);
+            }
+        }
+
+        function receiveMessage() {
+            if (currentMessageIndex >= alienMessages.length) {
+                statusText.textContent = 'All transmissions received';
+                receiveBtn.disabled = true;
+                return;
+            }
+
+            // Hide empty state on first message
+            if (currentMessageIndex === 0) {
+                emptyState.style.display = 'none';
+            }
+
+            // Reset reply state
+            currentReplyShowing = false;
+            replyBtn.disabled = false;
+
+            // Create message element
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message';
+            messageDiv.innerHTML = `
+                <div class="message-header">
+                    <span class="message-icon">🛸</span>
+                    <span class="message-label">Transmission ${currentMessageIndex + 1}</span>
+                </div>
+                <div class="message-text">${alienMessages[currentMessageIndex]}</div>
+                <div class="reply-container" id="reply-${currentMessageIndex}"></div>
+            `;
+
+            messagesContainer.appendChild(messageDiv);
+
+            // Scroll to new message
+            messageDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            currentMessageIndex++;
+
+            // Update status
+            const remaining = alienMessages.length - currentMessageIndex;
+            if (remaining > 0) {
+                statusText.textContent = `${remaining} transmission${remaining !== 1 ? 's' : ''} remaining`;
+            } else {
+                statusText.textContent = 'All transmissions received';
+                receiveBtn.disabled = true;
+            }
+        }
+
+        function addReply() {
+            if (currentMessageIndex === 0) return;
+
+            const replyIndex = currentMessageIndex - 1;
+            const replyContainer = document.getElementById(`reply-${replyIndex}`);
+
+            if (!replyContainer) return;
+
+            // Get random reply
+            const randomReply = humanReplies[Math.floor(Math.random() * humanReplies.length)];
+
+            // Create reply bubble
+            const replyBubble = document.createElement('div');
+            replyBubble.className = 'reply-bubble';
+            replyBubble.innerHTML = `
+                <div class="reply-label">🌍 Human Response</div>
+                <div>${randomReply}</div>
+            `;
+
+            replyContainer.appendChild(replyBubble);
+            replyContainer.classList.add('active');
+
+            currentReplyShowing = true;
+
+            // Scroll into view
+            replyBubble.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        receiveBtn.addEventListener('click', receiveMessage);
+        replyBtn.addEventListener('click', addReply);
+
+        // Initialize stars
+        createStars();
+    </script>
+</body>
+</html>
